@@ -188,8 +188,8 @@ importers:
         specifier: ^19.2.1
         version: 19.2.3(react@19.3.1)
       sugar-high:
-        specifier: ^0.6.0
-        version: 0.6.0
+        specifier: ^2.8.1
+        version: 2.8.1
       tailwind-merge:
         specifier: ^3.7.3
         version: 3.7.3
@@ -2506,8 +2506,8 @@ packages:
       babel-plugin-macros:
         optional: true
 
-  sugar-high@0.6.0:
-    resolution: {integrity: sha512-SBE1FI2NTVgLDo9E9yLO2rBT56HZAi3ONGeoTqJsHIN9cEAATrrKjZfIrSc5H5AoZ/mQd8OI7j27rvVXT9IxoA==}
+  sugar-high@2.8.1:
+    resolution: {integrity: sha512-ZIO0nGQHOUbyKaoAXpy8ephPTpurlA3gUxwvHPLjw0I9XXiorT6vOxi5sN0x9pLzTQouoS1+Y960WlRLzB8V+A==}
 
   supports-color@7.2.0:
     resolution: {integrity: sha512-qpCAvRl9stuOHveKsn7HncJRvv501qIacKzQlO/+Lwxc9+0q2wLyv4Dfvt80/DPn2pqOBsJdDiogXGR9+OvwRw==}
@@ -5354,7 +5354,7 @@ snapshots:
     optionalDependencies:
       '@babel/core': 7.29.21(supports-color@7.2.0)
 
-  sugar-high@0.6.0: {}
+  sugar-high@2.8.1: {}
 
   supports-color@7.2.0:
     dependencies:
