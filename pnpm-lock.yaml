@@ -168,25 +168,25 @@ importers:
     dependencies:
       '@vercel/analytics':
         specifier: ^2.0.1
-        version: 2.0.1(next@16.5.3(@babel/core@7.29.21(supports-color@7.2.0))(@types/node@24.19.5)(react-dom@19.2.3(react@19.2.3))(react@19.2.3))(react@19.2.3)
+        version: 2.0.1(next@16.5.3(@babel/core@7.29.21(supports-color@7.2.0))(@types/node@24.19.5)(react-dom@19.2.3(react@19.3.1))(react@19.3.1))(react@19.3.1)
       '@vercel/speed-insights':
         specifier: ^2.1.1
-        version: 2.1.1(next@16.5.3(@babel/core@7.29.21(supports-color@7.2.0))(@types/node@24.19.5)(react-dom@19.2.3(react@19.2.3))(react@19.2.3))(react@19.2.3)
+        version: 2.1.1(next@16.5.3(@babel/core@7.29.21(supports-color@7.2.0))(@types/node@24.19.5)(react-dom@19.2.3(react@19.3.1))(react@19.3.1))(react@19.3.1)
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
       next:
         specifier: ^16.5.3
-        version: 16.5.3(@babel/core@7.29.21(supports-color@7.2.0))(@types/node@24.19.5)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+        version: 16.5.3(@babel/core@7.29.21(supports-color@7.2.0))(@types/node@24.19.5)(react-dom@19.2.3(react@19.3.1))(react@19.3.1)
       next-mdx-remote:
         specifier: ^6.0.0
-        version: 6.0.0(@types/react@19.3.4)(react@19.2.3)(supports-color@7.2.0)
+        version: 6.0.0(@types/react@19.3.4)(react@19.3.1)(supports-color@7.2.0)
       react:
-        specifier: ^19.2.1
-        version: 19.2.3
+        specifier: ^19.3.1
+        version: 19.3.1
       react-dom:
         specifier: ^19.2.1
-        version: 19.2.3(react@19.2.3)
+        version: 19.2.3(react@19.3.1)
       sugar-high:
         specifier: ^0.6.0
         version: 0.6.0
@@ -2309,8 +2309,8 @@ packages:
   react-is@16.13.1:
     resolution: {integrity: sha512-24e6ynE2H+OKt4kqsOvNd8kBpV65zoxbA4BVsEOB3ARVWQki/DHzaUoC5KuON/BiccDaCCTZBuOcfZs70kR8bQ==}
 
-  react@19.2.3:
-    resolution: {integrity: sha512-Ku/hhYbVjOQnXDZFv2+RibmLFGwFdeeKHFcOTlrt7xplBnya5OGn/hIRDsqDiSUcfORsDC7MPxwork8jBwsIWA==}
+  react@19.3.1:
+    resolution: {integrity: sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw==}
     engines: {node: '>=0.10.0'}
 
   recma-build-jsx@1.0.0:
@@ -3028,11 +3028,11 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@mdx-js/react@3.1.1(@types/react@19.3.4)(react@19.2.3)':
+  '@mdx-js/react@3.1.1(@types/react@19.3.4)(react@19.3.1)':
     dependencies:
       '@types/mdx': 2.0.11
       '@types/react': 19.3.4
-      react: 19.2.3
+      react: 19.3.1
 
   '@next/env@16.5.3': {}
 
@@ -3409,15 +3409,15 @@ snapshots:
   '@unrs/resolver-binding-win32-x64-msvc@1.13.0':
     optional: true
 
-  '@vercel/analytics@2.0.1(next@16.5.3(@babel/core@7.29.21(supports-color@7.2.0))(@types/node@24.19.5)(react-dom@19.2.3(react@19.2.3))(react@19.2.3))(react@19.2.3)':
+  '@vercel/analytics@2.0.1(next@16.5.3(@babel/core@7.29.21(supports-color@7.2.0))(@types/node@24.19.5)(react-dom@19.2.3(react@19.3.1))(react@19.3.1))(react@19.3.1)':
     optionalDependencies:
-      next: 16.5.3(@babel/core@7.29.21(supports-color@7.2.0))(@types/node@24.19.5)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      react: 19.2.3
+      next: 16.5.3(@babel/core@7.29.21(supports-color@7.2.0))(@types/node@24.19.5)(react-dom@19.2.3(react@19.3.1))(react@19.3.1)
+      react: 19.3.1
 
-  '@vercel/speed-insights@2.1.1(next@16.5.3(@babel/core@7.29.21(supports-color@7.2.0))(@types/node@24.19.5)(react-dom@19.2.3(react@19.2.3))(react@19.2.3))(react@19.2.3)':
+  '@vercel/speed-insights@2.1.1(next@16.5.3(@babel/core@7.29.21(supports-color@7.2.0))(@types/node@24.19.5)(react-dom@19.2.3(react@19.3.1))(react@19.3.1))(react@19.3.1)':
     optionalDependencies:
-      next: 16.5.3(@babel/core@7.29.21(supports-color@7.2.0))(@types/node@24.19.5)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      react: 19.2.3
+      next: 16.5.3(@babel/core@7.29.21(supports-color@7.2.0))(@types/node@24.19.5)(react-dom@19.2.3(react@19.3.1))(react@19.3.1)
+      react: 19.3.1
 
   acorn-jsx@5.3.2(acorn@8.11.3):
     dependencies:
@@ -4871,12 +4871,12 @@ snapshots:
 
   natural-compare@1.4.0: {}
 
-  next-mdx-remote@6.0.0(@types/react@19.3.4)(react@19.2.3)(supports-color@7.2.0):
+  next-mdx-remote@6.0.0(@types/react@19.3.4)(react@19.3.1)(supports-color@7.2.0):
     dependencies:
       '@babel/code-frame': 7.29.0
       '@mdx-js/mdx': 3.1.1(supports-color@7.2.0)
-      '@mdx-js/react': 3.1.1(@types/react@19.3.4)(react@19.2.3)
-      react: 19.2.3
+      '@mdx-js/react': 3.1.1(@types/react@19.3.4)(react@19.3.1)
+      react: 19.3.1
       unist-util-remove: 4.0.0
       unist-util-visit: 5.1.0
       vfile: 6.0.3
@@ -4885,7 +4885,7 @@ snapshots:
       - '@types/react'
       - supports-color
 
-  next@16.5.3(@babel/core@7.29.21(supports-color@7.2.0))(@types/node@24.19.5)(react-dom@19.2.3(react@19.2.3))(react@19.2.3):
+  next@16.5.3(@babel/core@7.29.21(supports-color@7.2.0))(@types/node@24.19.5)(react-dom@19.2.3(react@19.3.1))(react@19.3.1):
     dependencies:
       '@next/env': 16.5.3
       '@next/safe-image-optimization': 0.0.5
@@ -4893,9 +4893,9 @@ snapshots:
       baseline-browser-mapping: 2.11.45
       caniuse-lite: 1.0.30001835
       postcss: 8.5.23
-      react: 19.2.3
-      react-dom: 19.2.3(react@19.2.3)
-      styled-jsx: 5.1.6(@babel/core@7.29.21(supports-color@7.2.0))(react@19.2.3)
+      react: 19.3.1
+      react-dom: 19.2.3(react@19.3.1)
+      styled-jsx: 5.1.6(@babel/core@7.29.21(supports-color@7.2.0))(react@19.3.1)
     optionalDependencies:
       '@next/swc-darwin-arm64': 16.5.3
       '@next/swc-darwin-x64': 16.5.3
@@ -5042,14 +5042,14 @@ snapshots:
 
   queue-microtask@1.2.3: {}
 
-  react-dom@19.2.3(react@19.2.3):
+  react-dom@19.2.3(react@19.3.1):
     dependencies:
-      react: 19.2.3
+      react: 19.3.1
       scheduler: 0.27.0
 
   react-is@16.13.1: {}
 
-  react@19.2.3: {}
+  react@19.3.1: {}
 
   recma-build-jsx@1.0.0:
     dependencies:
@@ -5347,10 +5347,10 @@ snapshots:
     dependencies:
       inline-style-parser: 0.2.7
 
-  styled-jsx@5.1.6(@babel/core@7.29.21(supports-color@7.2.0))(react@19.2.3):
+  styled-jsx@5.1.6(@babel/core@7.29.21(supports-color@7.2.0))(react@19.3.1):
     dependencies:
       client-only: 0.0.1
-      react: 19.2.3
+      react: 19.3.1
     optionalDependencies:
       '@babel/core': 7.29.21(supports-color@7.2.0)
 
