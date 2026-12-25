@@ -1,0 +1,224 @@
+@import 'tailwindcss';
+
+/*
+ * Design system: brand tokens -> semantic tokens (@theme) -> utilities.
+ * Semantic utilities (bg-primary, text-muted-foreground, ...) compile to
+ * var(--color-*) references.
+ *
+ * The palette is fixed dark: the page background is #121212 in every color
+ * scheme, so there are no light/dark token swaps and no `dark:` variants —
+ * components and prose use the dark values unconditionally.
+ */
+
+@theme inline {
+  /* Self-hosted Google Sans Flex / Google Sans Code (see app/fonts/OFL-*.txt),
+     exposed by next/font/local in app/layout.tsx. Tailwind v4 reads --font-sans
+     and --font-mono; @theme inline keeps the next/font CSS variables intact. */
+  --font-sans: var(--font-sans-flex);
+  --font-mono: var(--font-sans-code);
+}
+
+@theme {
+  /* Semantic color tokens (OKLCH) — fixed dark palette. The page background
+     oklch(18.2% 0 0) is #121212. */
+  --color-background: oklch(18.2% 0 0); /* #121212 */
+  /* #f5f5f5 — default body text on the #121212 background. */
+  --color-foreground: oklch(97% 0 0);
+
+  /* Skip-link pill (app/layout.tsx): light surface, dark text. */
+  --color-primary: oklch(98% 0.01 264);
+  --color-primary-foreground: oklch(24.77% 0 0);
+
+  /* #e0e0e0 — secondary copy, captions, metadata. */
+  --color-muted-foreground: oklch(90.7% 0 0);
+
+  /* #b9b9b9 — monochrome interactive tone: body text dimmed slightly on hover.
+     No colored accents anywhere; the palette is grayscale only. */
+  --color-accent: oklch(80% 0 0);
+
+  /* Focus ring (app/lib/utils focusRing). */
+  --color-ring: oklch(83% 0 0);
+
+  /* Radius tokens used by rounded-md / rounded-lg */
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+}
+
+/* Base styles */
+@layer base {
+  html {
+    color-scheme: dark;
+    /* Skip the double-tap zoom delay; pinch-zoom stays available. */
+    touch-action: manipulation;
+    /* Intentional: tap feedback comes from hover/focus-visible states. */
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (pointer: fine) {
+    html {
+      overscroll-behavior: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+::selection {
+  /* tracks --color-accent so selection always matches the accent tone */
+  background-color: var(--color-accent);
+  color: oklch(18.2% 0 0);
+}
+
+/* shiki syntax palette (github-dark), converted to oklch; property/entity and
+   jsxliterals brightened to hold 4.5:1 on the #1e1e1e surface. */
+:root {
+  --sh-class: oklch(67.5% 0.162 255.9);
+  --sh-identifier: oklch(97% 0 0);
+  --sh-sign: oklch(66.7% 0.024 248.2);
+  --sh-string: oklch(64.1% 0.111 184.7);
+  --sh-keyword: oklch(70.2% 0.164 26.1);
+  --sh-comment: oklch(68% 0.014 17.5);
+  --sh-jsxliterals: oklch(67% 0.145 280);
+  --sh-property: oklch(67.9% 0.18 43);
+  --sh-entity: oklch(67.9% 0.18 43);
+}
+
+.prose .anchor {
+  @apply absolute invisible no-underline;
+
+  margin-left: -1em;
+  padding-right: 0.5em;
+  width: 80%;
+  max-width: 700px;
+  cursor: pointer;
+}
+
+.anchor:hover {
+  @apply visible;
+}
+
+/* Keyboard users must also see the anchor link. */
+.prose .anchor:focus-visible {
+  @apply visible rounded-md outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+}
+
+/* Prevent widows in headings; leave room above anchored headings. */
+.prose :is(h1, h2, h3, h4, h5, h6) {
+  text-wrap: balance;
+  scroll-margin-top: 1rem;
+}
+
+.prose a {
+  @apply underline transition-colors decoration-neutral-600 underline-offset-2 decoration-[0.1em] hover:text-accent;
+}
+
+.prose .anchor:after {
+  @apply text-neutral-700;
+  content: '#';
+}
+
+.prose *:hover > .anchor {
+  @apply visible;
+}
+
+.prose pre {
+  /* No stroke, no solid fill: a transparent hueless wash (4% white) keeps the
+     block subtly distinct from the page without reading as a colored card. */
+  @apply rounded-lg overflow-x-auto py-2 px-3 text-sm;
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.prose code {
+  @apply px-1 py-0.5 rounded-lg;
+}
+
+.prose {
+  /* Antigravity-style reading rhythm: generous leading for the 16px sans body. */
+  line-height: 1.7;
+}
+
+.prose pre code {
+  @apply p-0;
+  border: initial;
+  line-height: 1.5;
+}
+
+.prose code span {
+  @apply font-medium;
+}
+
+.prose img {
+  /* Don't apply styles to next/image */
+  @apply m-0;
+}
+
+.prose p {
+  @apply my-4;
+}
+
+.prose h1 {
+  @apply text-2xl text-white font-medium tracking-tight mt-6 mb-2;
+}
+
+.prose h2 {
+  @apply text-[18px] text-white font-medium tracking-tight mt-6 mb-2;
+}
+
+.prose h3 {
+  @apply text-[18px] text-white font-medium tracking-tight mt-6 mb-2;
+}
+
+.prose h4 {
+  @apply text-[16px] text-white font-medium tracking-tight mt-6 mb-2;
+}
+
+.prose strong {
+  @apply font-medium;
+}
+
+.prose ul {
+  @apply list-disc pl-6;
+}
+
+.prose ol {
+  @apply list-decimal pl-6;
+}
+
+.prose > :first-child {
+  /* Override removing top margin, causing layout shift */
+  margin-top: 1.25em !important;
+  margin-bottom: 1.25em !important;
+}
+
+pre::-webkit-scrollbar {
+  display: none;
+}
+
+pre {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+table {
+  display: block;
+  max-width: fit-content;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.title {
+  text-wrap: balance;
+}
