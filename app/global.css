@@ -1,0 +1,226 @@
+@import 'tailwindcss';
+
+/*
+ * Brand tokens feed semantic tokens in @theme. Utilities compile from those
+ * semantic tokens. For example, bg-primary and text-muted-foreground compile
+ * to var(--color-*) references.
+ *
+ * The palette is fixed dark. The page background is #121212 in every color
+ * scheme. There are no light or dark token swaps and no dark: variants.
+ * Components and prose use the dark values in every color scheme.
+ */
+
+@theme inline {
+  /* Self-hosted Google Sans Flex and Google Sans Code. See app/fonts/OFL-*.txt.
+     next/font/local in app/layout.tsx exposes the families. Tailwind v4 reads
+     --font-sans and --font-mono. @theme inline keeps the next/font CSS
+     variables intact. */
+  --font-sans: var(--font-sans-flex);
+  --font-mono: var(--font-sans-code);
+}
+
+@theme {
+  /* Semantic color tokens in OKLCH. The palette is fixed dark. The page
+     background oklch(18.2% 0 0) is #121212. */
+  --color-background: oklch(18.2% 0 0); /* #121212 */
+  /* #f5f5f5. Default body text on the #121212 background. */
+  --color-foreground: oklch(97% 0 0);
+
+  /* Skip-link pill in app/layout.tsx. Light background, dark text. */
+  --color-primary: oklch(98% 0.01 264);
+  --color-primary-foreground: oklch(24.77% 0 0);
+
+  /* #e0e0e0. Secondary copy, captions, and metadata. */
+  --color-muted-foreground: oklch(90.7% 0 0);
+
+  /* #b9b9b9. Body text dimmed on hover. The palette is grayscale only.
+     There are no colored accents. */
+  --color-accent: oklch(80% 0 0);
+
+  /* Focus ring. See focusRing in app/lib/utils. */
+  --color-ring: oklch(83% 0 0);
+
+  /* Radius tokens used by rounded-md and rounded-lg. */
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+}
+
+/* Base styles */
+@layer base {
+  html {
+    color-scheme: dark;
+    /* Skip the double-tap zoom delay. Pinch-zoom stays available. */
+    touch-action: manipulation;
+    /* Tap feedback comes from hover and focus-visible states. */
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (pointer: fine) {
+    html {
+      overscroll-behavior: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+::selection {
+  /* Selection uses --color-accent so it matches the hover tone. */
+  background-color: var(--color-accent);
+  color: oklch(18.2% 0 0);
+}
+
+/* shiki syntax palette from github-dark, converted to oklch. property,
+   entity, and jsxliterals are brightened to hold 4.5:1 on the #1e1e1e
+   background. */
+:root {
+  --sh-class: oklch(67.5% 0.162 255.9);
+  --sh-identifier: oklch(97% 0 0);
+  --sh-sign: oklch(66.7% 0.024 248.2);
+  --sh-string: oklch(64.1% 0.111 184.7);
+  --sh-keyword: oklch(70.2% 0.164 26.1);
+  --sh-comment: oklch(68% 0.014 17.5);
+  --sh-jsxliterals: oklch(67% 0.145 280);
+  --sh-property: oklch(67.9% 0.18 43);
+  --sh-entity: oklch(67.9% 0.18 43);
+}
+
+.prose .anchor {
+  @apply invisible absolute no-underline;
+
+  margin-left: -1em;
+  padding-right: 0.5em;
+  width: 80%;
+  max-width: 700px;
+  cursor: pointer;
+}
+
+.anchor:hover {
+  @apply visible;
+}
+
+/* Keyboard users see the anchor link on focus. */
+.prose .anchor:focus-visible {
+  @apply visible rounded-md ring-2 ring-ring ring-offset-2 ring-offset-background outline-none;
+}
+
+/* Headings use text-wrap balance. Anchored headings keep 1rem of room above. */
+.prose :is(h1, h2, h3, h4, h5, h6) {
+  text-wrap: balance;
+  scroll-margin-top: 1rem;
+}
+
+.prose a {
+  @apply underline decoration-neutral-600 decoration-[0.1em] underline-offset-2 transition-colors hover:text-accent;
+}
+
+.prose .anchor:after {
+  @apply text-neutral-700;
+  content: '#';
+}
+
+.prose *:hover > .anchor {
+  @apply visible;
+}
+
+.prose pre {
+  /* The code block has no stroke and no solid fill. A 4% white wash keeps
+     the block distinct from the page. */
+  @apply overflow-x-auto rounded-lg px-3 py-2 text-sm;
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.prose code {
+  @apply rounded-lg px-1 py-0.5;
+}
+
+.prose {
+  /* Line height 1.7 for the 16px sans body. */
+  line-height: 1.7;
+}
+
+.prose pre code {
+  @apply p-0;
+  border: initial;
+  line-height: 1.5;
+}
+
+.prose code span {
+  @apply font-medium;
+}
+
+.prose img {
+  /* Do not apply these styles to next/image. */
+  @apply m-0;
+}
+
+.prose p {
+  @apply my-4;
+}
+
+.prose h1 {
+  @apply mt-6 mb-2 text-2xl font-medium tracking-tight text-white;
+}
+
+.prose h2 {
+  @apply mt-6 mb-2 text-[18px] font-medium tracking-tight text-white;
+}
+
+.prose h3 {
+  @apply mt-6 mb-2 text-[18px] font-medium tracking-tight text-white;
+}
+
+.prose h4 {
+  @apply mt-6 mb-2 text-[16px] font-medium tracking-tight text-white;
+}
+
+.prose strong {
+  @apply font-medium;
+}
+
+.prose ul {
+  @apply list-disc pl-6;
+}
+
+.prose ol {
+  @apply list-decimal pl-6;
+}
+
+.prose > :first-child {
+  /* The first child keeps a top margin so removing it does not shift layout. */
+  margin-top: 1.25em !important;
+  margin-bottom: 1.25em !important;
+}
+
+pre::-webkit-scrollbar {
+  display: none;
+}
+
+pre {
+  -ms-overflow-style: none; /* Internet Explorer and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+table {
+  display: block;
+  max-width: fit-content;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.title {
+  text-wrap: balance;
+}
